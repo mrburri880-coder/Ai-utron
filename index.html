@@ -25,6 +25,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <button class="nav" data-view="studio"><span>✦</span> Creator Studio</button>
 <button class="nav" data-view="toolbox"><span>⌘</span> Tool Library</button>
 <button class="nav" data-view="social"><span>▣</span> Social Manager</button>
+<button class="nav" data-view="trendagent"><span>🔥</span> Trend Agent</button>
 <button class="nav" data-view="automation"><span>⟳</span> Automation</button>
 <button class="nav" data-view="settings"><span>⚙</span> Settings</button>
 <div class="side-note">ULTRON CORE<br><span class="good">●</span> Interface online<br><span id="modelLabel">Checking secure AI connection…</span></div>
@@ -67,6 +68,37 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="tile"><div class="ico">🔗</div><h4>URL & Base64 converter</h4><p>Encode or decode text without uploading it.</p><div class="field"><textarea id="convertInput" rows="3" placeholder="Enter text or URL"></textarea></div><div class="quick"><button class="action" id="urlEncode">URL encode</button><button class="action" id="urlDecode">URL decode</button><button class="action" id="base64Encode">Base64 encode</button><button class="action" id="base64Decode">Base64 decode</button></div><div class="field"><textarea id="convertOutput" rows="3" readonly placeholder="Result"></textarea></div><button class="action" id="copyConvert">Copy result</button></div>
 <div class="tile"><div class="ico">🎨</div><h4>Color picker & converter</h4><p>Pick a color and get its HEX and RGB values.</p><div class="field"><input id="colorPick" type="color" value="#54e7ff" style="height:48px;padding:4px"></div><div id="colorValues" class="muted" style="font-size:12px">HEX #54E7FF · RGB 84, 231, 255</div><button class="action" id="copyColor">Copy HEX</button></div>
 </div></div></section>
+<section class="view" id="trendagent">
+<div class="view-head"><div><div class="eyebrow">YOUTUBE SHORTS GROWTH SKILL</div><h3>Trend Agent</h3></div><span class="tag">Islamic + Motivation</span></div>
+<div class="notice">Trend source status: vidIQ is not connected to this ULTRON website. Until an official vidIQ connection is configured, this agent can use recent public headlines as topic signals, but it will not label them as vidIQ trends or YouTube search-volume data.</div>
+<div class="settings-card">
+<h4 style="margin:0 0 5px">Step 1 · Research topic signals</h4>
+<p class="muted" style="font-size:12px">Find recent public headlines related to your niche. This is a fallback signal, not proof of YouTube demand.</p>
+<div class="field"><label for="taTopic">Topic to research</label><input id="taTopic" maxlength="120" value="emotional Islamic motivational stories" placeholder="Your Shorts topic"></div>
+<button class="send" id="taResearch">Research topics</button>
+<div id="taResearchOut" class="muted" style="font-size:12px;line-height:1.6;margin-top:10px" aria-live="polite">Research results will appear here.</div>
+</div>
+<div class="settings-card">
+<h4 style="margin:0 0 5px">Step 2 · Get 3 original Shorts ideas</h4>
+<p class="muted" style="font-size:12px">Ideas are generated fresh. Fictional stories will be labelled fictional. Quran and Hadith references must be exact and verified; no invented religious quotes.</p>
+<button class="send" id="taIdeas">Generate 3 ideas</button>
+<div id="taIdeasOut" class="muted" style="font-size:12px;line-height:1.65;white-space:pre-wrap;margin-top:12px" aria-live="polite">Your three ideas will appear here.</div>
+<div class="field"><label for="taChosen">Chosen idea (paste or write it here)</label><textarea id="taChosen" rows="3" placeholder="Choose one idea from above…"></textarea></div>
+<button class="action" id="taScript">Create hook, story, title & hashtags</button>
+<div id="taScriptOut" class="muted" style="font-size:12px;line-height:1.65;white-space:pre-wrap;margin-top:12px" aria-live="polite">Your complete content pack will appear here.</div>
+</div>
+<div class="settings-card">
+<h4 style="margin:0 0 5px">Step 3 · Post-performance review</h4>
+<p class="muted" style="font-size:12px">Enter the numbers from YouTube Studio after posting. ULTRON cannot read private channel analytics until you connect an official YouTube data integration.</p>
+<div class="field"><label for="taViews">Views</label><input id="taViews" type="number" min="0" placeholder="e.g. 1200"></div>
+<div class="field"><label for="taWatch">Average view duration (seconds)</label><input id="taWatch" type="number" min="0" step="0.1" placeholder="e.g. 18.5"></div>
+<div class="field"><label for="taRetention">Average percentage viewed (%)</label><input id="taRetention" type="number" min="0" max="100" step="0.1" placeholder="e.g. 72"></div>
+<div class="field"><label for="taNotes">Other notes (likes, comments, video length)</label><textarea id="taNotes" rows="2" placeholder="Optional"></textarea></div>
+<button class="action" id="taAnalyze">Analyze performance</button>
+<div id="taAnalysisOut" class="muted" style="font-size:12px;line-height:1.65;white-space:pre-wrap;margin-top:12px" aria-live="polite">Your improvement suggestions will appear here.</div>
+</div>
+<p class="muted" style="font-size:10px">No posting is performed and no paid credits are spent by this skill. Review religious references before publishing.</p>
+</section>
 <section class="view" id="social"><div class="view-head"><div><div class="eyebrow">PUBLISHING WORKSPACE</div><h3>Social Manager</h3></div></div><div class="notice">Account publishing is not connected yet. ULTRON will not claim to post, read private analytics, or manage accounts until official platform integrations and permissions are configured.</div><div class="settings-card" id="calendarTool"><h4 style="margin:0 0 5px">30-day content calendar</h4><p class="muted" style="font-size:12px">Create a practical posting plan on this device, then download it as a CSV file for Excel or Google Sheets.</p><div class="field"><label for="calendarNiche">Your topic / channel niche</label><input id="calendarNiche" maxlength="100" placeholder="e.g. AI tools, technology, lifestyle"></div><div class="field"><label for="calendarPlatforms">Platforms</label><select id="calendarPlatforms"><option value="YouTube, Instagram Reels, TikTok">All three platforms</option><option value="YouTube">YouTube</option><option value="Instagram Reels">Instagram Reels</option><option value="TikTok">TikTok</option></select></div><button class="send" id="makeCalendar">Create calendar</button> <button class="action" id="downloadCalendar" disabled>Download CSV</button><div id="calendarOutput" class="muted" style="font-size:12px;line-height:1.6;margin-top:12px" aria-live="polite">Your calendar will appear here.</div></div><div class="tiles" style="margin-top:12px">
 <div class="tile"><div class="ico">▶️</div><h4>YouTube</h4><p>Plan titles, descriptions, upload metadata and a channel calendar.</p><span class="tag">Planning available</span></div>
 <div class="tile"><div class="ico">📸</div><h4>Instagram</h4><p>Prepare Reels captions, post concepts and content calendars.</p><span class="tag">Planning available</span></div>
@@ -124,7 +156,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="settings-card"><h4 style="margin:0 0 5px">Privacy & safety</h4><p class="muted" style="font-size:12px">Do not store passwords, one-time codes, or sensitive documents here. Never put API keys in public GitHub files. Review AI output before using it externally.</p></div>
 </section>
 </main></div>
-<nav class="mobile-nav"><button class="active" data-view="assistant"><b>◉</b>Chat</button><button data-view="studio"><b>✦</b>Create</button><button data-view="toolbox"><b>⌘</b>Tools</button><button data-view="social"><b>▣</b>Social</button><button data-view="automation"><b>⟳</b>Auto</button><button data-view="settings"><b>⚙</b>Settings</button></nav>
+<nav class="mobile-nav"><button class="active" data-view="assistant"><b>◉</b>Chat</button><button data-view="studio"><b>✦</b>Create</button><button data-view="toolbox"><b>⌘</b>Tools</button><button data-view="social"><b>▣</b>Social</button><button data-view="trendagent"><b>🔥</b>Trend</button><button data-view="automation"><b>⟳</b>Auto</button><button data-view="settings"><b>⚙</b>Settings</button></nav>
 <div class="footer">ULTRON AI • PERSONAL COMMAND CENTER • BUILD 1.0</div>
 </div>
 <script>
@@ -301,6 +333,52 @@ $("addMoneyEntry").onclick=()=>{
  const entries=readLocal("ultron-money-ledger",[]);
  entries.push({platform:$("moneyPlatform").value,type:$("moneyType").value,amount,note:$("moneyNote").value.trim(),createdAt:new Date().toISOString()});
  writeLocal("ultron-money-ledger",entries);$("moneyAmount").value="";$("moneyNote").value="";renderMoney();
+};
+
+// Trend Agent skill: uses public headline endpoint as a clearly-labelled fallback until vidIQ is connected.
+let trendAgentHeadlines=[];
+async function taAsk(prompt){
+ const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,language:"auto",search:false})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||"AI request failed");return String(data.reply||"").trim();
+}
+$("taResearch").onclick=async()=>{
+ const q=$("taTopic").value.trim(),out=$("taResearchOut"),btn=$("taResearch");
+ if(!q){out.textContent="Topic likho.";return}
+ btn.disabled=true;out.textContent="Recent public headlines check ho rahe hain…";
+ try{
+  const res=await fetch("/api/trends?q="+encodeURIComponent(q),{headers:{Accept:"application/json"}});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"Headline search failed");
+  trendAgentHeadlines=Array.isArray(data.items)?data.items:[];
+  out.textContent="vidIQ: Not connected · Public headline fallback: "+trendAgentHeadlines.length+" results · Checked "+new Date(data.checkedAt||Date.now()).toLocaleString()+"\n"+trendAgentHeadlines.slice(0,8).map((x,i)=>(i+1)+". "+x.title+" ("+(x.source||"source")+")").join("\n");
+  if(data.note)out.textContent+="\n"+data.note;
+ }catch(e){out.textContent="Research error: "+e.message}
+ finally{btn.disabled=false}
+};
+$("taIdeas").onclick=async()=>{
+ const btn=$("taIdeas"),out=$("taIdeasOut");btn.disabled=true;out.textContent="3 original ideas ban rahi hain…";
+ try{
+  const signal=trendAgentHeadlines.slice(0,8).map(x=>x.title).join("\n")||"No live headline signals available.";
+  const answer=await taAsk("You are ULTRON's YouTube Shorts Trend Agent. Niche: emotional Islamic and motivational stories. Based on these optional public headline topic signals (not vidIQ data):\n"+signal+"\nGive exactly 3 distinct, original Shorts ideas in simple Roman Urdu. For each give concept, emotional angle, opening hook, and why viewers may care. Do not copy creators. Clearly label fictional stories as fictional. Never invent Quran verses or hadith; if a religious reference is uncertain, omit it. Do not claim these are verified YouTube trends or guaranteed viral.");
+  out.textContent=answer;
+ }catch(e){out.textContent="AI error: "+e.message}
+ finally{btn.disabled=false}
+};
+$("taScript").onclick=async()=>{
+ const idea=$("taChosen").value.trim(),btn=$("taScript"),out=$("taScriptOut");
+ if(!idea){out.textContent="Pehle apna selected idea likho.";return}
+ btn.disabled=true;out.textContent="Complete Shorts pack tayyar ho raha hai…";
+ try{
+  out.textContent=await taAsk("Create an original YouTube Shorts content pack in simple Roman Urdu for this selected idea: "+idea+". Niche: emotional Islamic and motivational stories. Include: 1) 1-2 second hook, 2) complete concise story/script with scene cues, 3) title options, 4) short description, 5) relevant hashtags, 6) CTA, 7) retention/editing suggestions. Do not copy any existing story. If fictional, explicitly label it fictional. Only quote Quran or Hadith if exact reference is certain; cite surah and ayah or hadith collection and number, otherwise say no religious citation used. Never attribute invented words/events to Allah, Prophet Muhammad ﷺ, companions, or scholars.");
+ }catch(e){out.textContent="AI error: "+e.message}
+ finally{btn.disabled=false}
+};
+$("taAnalyze").onclick=async()=>{
+ const views=Number($("taViews").value),watch=Number($("taWatch").value),ret=Number($("taRetention").value),notes=$("taNotes").value.trim(),out=$("taAnalysisOut"),btn=$("taAnalyze");
+ if(!Number.isFinite(views)||!Number.isFinite(watch)||!Number.isFinite(ret)||views<0||watch<0||ret<0||ret>100){out.textContent="Views, average view duration aur percentage viewed ke valid numbers enter karo.";return}
+ btn.disabled=true;out.textContent="Performance analysis…";
+ try{out.textContent=await taAsk("Analyze these YouTube Shorts metrics and give practical improvements in simple Roman Urdu. Views: "+views+". Average view duration seconds: "+watch+". Average percentage viewed: "+ret+"%. Other notes: "+notes+". Do not pretend to access YouTube Studio. Explain limitations: one video alone cannot prove a trend. Give 3 specific next-video experiments for emotional Islamic/motivational Shorts.");}
+ catch(e){out.textContent="Analysis error: "+e.message}
+ finally{btn.disabled=false}
 };
 renderSocialQueue();renderMoney();
 
