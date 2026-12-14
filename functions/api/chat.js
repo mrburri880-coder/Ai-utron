@@ -1,7 +1,6 @@
 export async function onRequestPost({ request, env }) {
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
   try {
-    if (!env.GEMINI_API_KEY) return new Response(JSON.stringify({ error: "Server setup incomplete: GEMINI_API_KEY is missing in Cloudflare Pages > Settings > Variables and Secrets." }), { status: 503, headers });
     const body = await request.json();
     const message = String(body.message || "").trim().slice(0, 8000);
     if (!message) return new Response(JSON.stringify({ error: "Please enter a message." }), { status: 400, headers });
@@ -15,7 +14,20 @@ export async function onRequestPost({ request, env }) {
       generationConfig: { maxOutputTokens: 1800 }
     };
     const wantsSearch = body.search !== false;
-    if (wantsSearch) payload.tools = [{ google_search: {} }];
+    if (wantsSearch && env.GEMINI_API_KEY) payload.tools = [{ google_search: {} }];
+    const runCloudflareAI = async () => {
+      if (!env.AI) return null;
+      const messages = [{ role: "system", content: payload.system_instruction.parts[0].text }, ...payload.contents.map(item => ({ role: item.role === "model" ? "assistant" : "user", content: item.parts.map(p => p.text).join("\\n") }))];
+      const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages, max_tokens: 1400 });
+      return String(result?.response || result?.result?.response || "").trim();
+    };
+    if (!env.GEMINI_API_KEY) {
+      try {
+        const reply = await runCloudflareAI();
+        if (reply) return new Response(JSON.stringify({ reply, model: "Cloudflare Workers AI · Llama 3.1 8B", searchFallback: wantsSearch, modelFallback: false, notice: "Gemini key is not configured. Using Cloudflare AI; live web search is unavailable in this fallback." }), { status: 200, headers });
+      } catch (e) { return new Response(JSON.stringify({ error: "Cloudflare AI could not respond: " + (e?.message || "provider limit or temporary error") }), { status: 503, headers }); }
+      return new Response(JSON.stringify({ error: "No AI provider is available. Connect Cloudflare Workers AI or add a Gemini API key." }), { status: 503, headers });
+    }
     const models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
     const call = async (model, withSearch) => {
       const requestPayload = { ...payload };
