@@ -380,6 +380,28 @@ $("taAnalyze").onclick=async()=>{
  catch(e){out.textContent="Analysis error: "+e.message}
  finally{btn.disabled=false}
 };
+
+/* Trend Agent persistence, one-tap selection, and export */
+const taStoreKey="ultron-trend-agent";
+let taSaved={};
+try{taSaved=JSON.parse(localStorage.getItem(taStoreKey)||"{}")||{}}catch{taSaved={}}
+function taPersist(){localStorage.setItem(taStoreKey,JSON.stringify(taSaved))}
+function taRestore(){
+ for(const [id,key] of [["taTopic","topic"],["taResearchOut","research"],["taIdeasOut","ideas"],["taChosen","chosen"],["taScriptOut","script"],["taAnalysisOut","analysis"],["taViews","views"],["taWatch","watch"],["taRetention","retention"],["taNotes","notes"]]){
+  if(taSaved[key]!==undefined && $(id)) $(id).value!==undefined ? $(id).value=taSaved[key] : $(id).textContent=taSaved[key];
+ }
+}
+taRestore();
+["taTopic","taChosen","taViews","taWatch","taRetention","taNotes"].forEach(id=>$(id)?.addEventListener("input",()=>{const map={taTopic:"topic",taChosen:"chosen",taViews:"views",taWatch:"watch",taRetention:"retention",taNotes:"notes"};taSaved[map[id]]=$(id).value;taPersist()}));
+function taDownload(){
+ const content=["ULTRON AI — YOUTUBE SHORTS TREND AGENT","Topic: "+($("taTopic").value||"Emotional Islamic + motivation"),"","RESEARCH", $("taResearchOut").textContent,"","THREE IDEAS",$("taIdeasOut").textContent,"","SELECTED IDEA",$("taChosen").value,"","SCRIPT / CONTENT PACK",$("taScriptOut").textContent,"","PERFORMANCE ANALYSIS",$("taAnalysisOut").textContent].join("\n");
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ultron-shorts-trend-agent.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+if(!$("taDownloadPack")){const b=document.createElement("button");b.id="taDownloadPack";b.className="action";b.textContent="Download complete Shorts pack";b.style.marginTop="10px";$("taAnalysisOut")?.parentElement?.append(b);b.onclick=taDownload;}
+if(!$("taUseIdea")){const b=document.createElement("button");b.id="taUseIdea";b.className="action";b.textContent="Use selected idea to create script";b.style.marginTop="8px";$("taChosen")?.parentElement?.append(b);b.onclick=()=>$("taScript").click();}
+const taPersistOutput=()=>{taSaved.research=$("taResearchOut").textContent;taSaved.ideas=$("taIdeasOut").textContent;taSaved.chosen=$("taChosen").value;taSaved.script=$("taScriptOut").textContent;taSaved.analysis=$("taAnalysisOut").textContent;taPersist()};
+["taResearch","taIdeas","taScript","taAnalyze"].forEach(id=>$(id)?.addEventListener("click",()=>setTimeout(taPersistOutput,1000)));
+
 renderSocialQueue();renderMoney();
 
 </script>
