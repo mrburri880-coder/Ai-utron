@@ -323,10 +323,11 @@ function renderSocialQueue(){
  const items=readLocal("ultron-social-queue",[]);
  const out=$("queueList");out.textContent="";
  if(!items.length){out.textContent="No saved drafts yet.";return}
- items.sort((a,b)=>a.date.localeCompare(b.date)).forEach((item,i)=>{
+ // Sort display copies while retaining each item's original storage index.
+ items.map((item,index)=>({item,index})).sort((a,b)=>String(a.item.date||"").localeCompare(String(b.item.date||""))).forEach(({item,index})=>{
   const row=document.createElement("div");row.style.cssText="padding:8px 0;border-top:1px solid #29425f";
-  const label=document.createElement("div");label.textContent=item.platform+" · "+(item.date?new Date(item.date).toLocaleString():"Date not set")+" · "+item.title;
-  const del=document.createElement("button");del.className="action";del.textContent="Remove";del.style.marginTop="6px";del.onclick=()=>{const all=readLocal("ultron-social-queue",[]);all.splice(i,1);writeLocal("ultron-social-queue",all);renderSocialQueue()};
+  const label=document.createElement("div");label.textContent=(item.platform||"Platform")+" · "+(item.date?new Date(item.date).toLocaleString():"Date not set")+" · "+(item.title||"Untitled draft");
+  const del=document.createElement("button");del.className="action";del.textContent="Remove";del.style.marginTop="6px";del.onclick=()=>{const all=readLocal("ultron-social-queue",[]);if(index>=0&&index<all.length){all.splice(index,1);writeLocal("ultron-social-queue",all);renderSocialQueue()}};
   row.append(label,del);out.append(row);
  });
 }
