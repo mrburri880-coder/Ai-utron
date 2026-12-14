@@ -72,7 +72,45 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="tile"><div class="ico">📸</div><h4>Instagram</h4><p>Prepare Reels captions, post concepts and content calendars.</p><span class="tag">Planning available</span></div>
 <div class="tile"><div class="ico">♪</div><h4>TikTok</h4><p>Prepare short-form scripts, hooks and publishing plans.</p><span class="tag">Planning available</span></div>
 <div class="tile"><div class="ico">📊</div><h4>Analytics</h4><p>Analyze exported reports or data from a connected official API.</p><span class="tag">Connect data source</span></div>
-</div><button class="action studioPrompt" data-prompt="Build a 30-day content calendar for YouTube, Instagram Reels and TikTok for a technology and AI creator.">Generate 30-day calendar</button></section>
+</div>
+<div class="settings-card" id="socialAgents">
+<h4 style="margin:0 0 5px">Three-platform AI Agent Desk</h4>
+<p class="muted" style="font-size:12px;line-height:1.5">Each agent can prepare platform-specific content packs using ULTRON AI. Until official OAuth/API access is added, agents do not publish or read private account data.</p>
+<div class="tiles">
+<div class="tile"><div class="ico">▶️</div><h4>YouTube Agent</h4><p>Long videos, Shorts, title, description, tags and upload checklist.</p><span class="tag">Content assistant</span></div>
+<div class="tile"><div class="ico">📸</div><h4>Instagram Agent</h4><p>Reels concepts, captions, hashtags, cover text and posting checklist.</p><span class="tag">Content assistant</span></div>
+<div class="tile"><div class="ico">♪</div><h4>TikTok Agent</h4><p>Short hooks, scripts, captions, hashtags and posting checklist.</p><span class="tag">Content assistant</span></div>
+</div>
+<div class="field"><label for="agentPlatform">Choose agent</label><select id="agentPlatform"><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>All three platforms</option></select></div>
+<div class="field"><label for="agentNiche">Channel topic / niche</label><input id="agentNiche" maxlength="120" placeholder="e.g. AI tools, gaming, football, daily facts"></div>
+<div class="field"><label for="agentIdea">Video idea or topic</label><textarea id="agentIdea" rows="3" maxlength="1200" placeholder="What should the video be about?"></textarea></div>
+<button class="send" id="runSocialAgent">Run AI content agent</button>
+<div id="agentOutput" class="muted" style="font-size:12px;line-height:1.6;margin-top:12px;white-space:pre-wrap" aria-live="polite">Your platform-specific content pack will appear here.</div>
+<button class="action" id="saveAgentPack" disabled>Save content pack to local queue</button>
+</div>
+<div class="settings-card">
+<h4 style="margin:0 0 5px">Publishing queue (this device)</h4>
+<p class="muted" style="font-size:12px">Save drafts and planned dates here. This is a local checklist, not an automatic publisher. No post is sent to any social account.</p>
+<div class="field"><label for="queueDate">Planned publish date and time</label><input id="queueDate" type="datetime-local"></div>
+<div class="field"><label for="queuePlatform">Platform</label><select id="queuePlatform"><option>YouTube</option><option>Instagram</option><option>TikTok</option></select></div>
+<div class="field"><label for="queueTitle">Post title / note</label><input id="queueTitle" maxlength="180" placeholder="Video title or draft name"></div>
+<button class="action" id="addQueueItem">Add to queue</button>
+<div id="queueList" class="muted" style="font-size:12px;line-height:1.6;margin-top:10px"></div>
+</div>
+<div class="settings-card">
+<h4 style="margin:0 0 5px">Creator money tracker</h4>
+<p class="muted" style="font-size:12px">Track your own reported earnings and expenses manually. ULTRON cannot see platform payouts or bank balances until a supported account/report is connected.</p>
+<div class="tiles">
+<div class="field"><label for="moneyPlatform">Platform</label><select id="moneyPlatform"><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>Other</option></select></div>
+<div class="field"><label for="moneyType">Entry type</label><select id="moneyType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+<div class="field"><label for="moneyAmount">Amount (SAR)</label><input id="moneyAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+</div>
+<div class="field"><label for="moneyNote">Description</label><input id="moneyNote" maxlength="120" placeholder="Ad revenue, editing cost, etc."></div>
+<button class="action" id="addMoneyEntry">Save money entry</button>
+<div id="moneySummary" class="muted" style="font-size:12px;line-height:1.6;margin-top:10px"></div>
+</div>
+<div class="notice">Important: AI can help improve titles, hooks, retention ideas and posting consistency, but no service can guarantee that a video becomes trending or goes viral. Review all content and copyright/music permissions before publishing.</div>
+<button class="action studioPrompt" data-prompt="Build a 30-day content calendar for YouTube, Instagram Reels and TikTok for a technology and AI creator.">Generate 30-day calendar</button></section>
 <section class="view" id="automation"><div class="view-head"><div><div class="eyebrow">WORKFLOWS</div><h3>Automation Center</h3></div></div><div class="notice">Automations are planning-only until a scheduler and the required accounts are connected. External actions always need your approval.</div><div class="tiles" style="margin-top:12px">
 <div class="tile"><div class="ico">🔎</div><h4>Daily research</h4><p>Prepare a daily research brief with sources.</p><button class="action studioPrompt" data-prompt="Design a safe daily AI news research workflow with sources and a concise morning report.">Design workflow</button></div>
 <div class="tile"><div class="ico">🗓️</div><h4>Content calendar</h4><p>Plan topics and publishing dates.</p><button class="action studioPrompt" data-prompt="Create a weekly content production and publishing workflow with approval checkpoints.">Plan schedule</button></div>
@@ -211,5 +249,60 @@ $("base64Decode").onclick=()=>{try{$("convertOutput").value=decodeURIComponent(e
 $("copyConvert").onclick=()=>copyText($("convertOutput").value);
 function updateColor(){const h=$("colorPick").value.toUpperCase();const n=parseInt(h.slice(1),16);$("colorValues").textContent="HEX "+h+" · RGB "+((n>>16)&255)+", "+((n>>8)&255)+", "+(n&255)}
 $("colorPick").addEventListener("input",updateColor);$("copyColor").onclick=()=>copyText($("colorPick").value.toUpperCase());
+
+let latestAgentPack="";
+function readLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch{return fallback}}
+function writeLocal(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function renderSocialQueue(){
+ const items=readLocal("ultron-social-queue",[]);
+ const out=$("queueList");out.textContent="";
+ if(!items.length){out.textContent="No saved drafts yet.";return}
+ items.sort((a,b)=>a.date.localeCompare(b.date)).forEach((item,i)=>{
+  const row=document.createElement("div");row.style.cssText="padding:8px 0;border-top:1px solid #29425f";
+  const label=document.createElement("div");label.textContent=item.platform+" · "+(item.date?new Date(item.date).toLocaleString():"Date not set")+" · "+item.title;
+  const del=document.createElement("button");del.className="action";del.textContent="Remove";del.style.marginTop="6px";del.onclick=()=>{const all=readLocal("ultron-social-queue",[]);all.splice(i,1);writeLocal("ultron-social-queue",all);renderSocialQueue()};
+  row.append(label,del);out.append(row);
+ });
+}
+function renderMoney(){
+ const entries=readLocal("ultron-money-ledger",[]);
+ const income=entries.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ const expense=entries.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ const out=$("moneySummary");out.textContent="Total recorded income: SAR "+income.toFixed(2)+" · Expenses: SAR "+expense.toFixed(2)+" · Net: SAR "+(income-expense).toFixed(2);
+ entries.slice(-8).reverse().forEach(x=>{const p=document.createElement("p");p.textContent=x.platform+" · "+x.type+" · SAR "+x.amount.toFixed(2)+" · "+x.note;out.append(p)});
+}
+$("runSocialAgent").onclick=async()=>{
+ const platform=$("agentPlatform").value,niche=$("agentNiche").value.trim(),idea=$("agentIdea").value.trim();
+ if(!niche||!idea){$("agentOutput").textContent="Please enter a channel topic and video idea.";return}
+ const btn=$("runSocialAgent");btn.disabled=true;btn.textContent="Agent is creating…";$("agentOutput").textContent="Preparing a platform-specific content pack…";
+ const prompt="Act as a professional social media content strategist. Create a ready-to-review content pack for: "+platform+". Niche: "+niche+". Video idea: "+idea+". Include: audience angle, 3 hook options, complete short-form script with scene/shot directions, title options, platform-appropriate description/caption, relevant non-spam hashtags, thumbnail/cover text, CTA, accessibility/caption notes, ideal posting-time testing suggestion, copyright/safety checklist, and 3 ways to improve retention. For all three platforms, provide separate tailored versions. Do not claim guaranteed virality. Use clear headings.";
+ try{
+  const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,language:"English",search:false})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"AI request failed");
+  latestAgentPack=String(data.reply||"").trim();if(!latestAgentPack)throw new Error("No content returned");
+  $("agentOutput").textContent=latestAgentPack;$("saveAgentPack").disabled=false;
+ }catch(e){$("agentOutput").textContent="Agent could not run: "+e.message+". Check the Gemini connection and free quota in Settings.";$("saveAgentPack").disabled=true}
+ finally{btn.disabled=false;btn.textContent="Run AI content agent"}
+};
+$("saveAgentPack").onclick=()=>{
+ if(!latestAgentPack)return;
+ const items=readLocal("ultron-social-queue",[]);
+ items.push({platform:$("agentPlatform").value,date:new Date().toISOString(),title:"AI content pack: "+$("agentIdea").value.slice(0,90),notes:latestAgentPack});
+ writeLocal("ultron-social-queue",items);renderSocialQueue();$("saveAgentPack").textContent="Saved locally ✓";
+};
+$("addQueueItem").onclick=()=>{
+ const title=$("queueTitle").value.trim();if(!title){$("queueList").textContent="Enter a title or note first.";return}
+ const items=readLocal("ultron-social-queue",[]);
+ items.push({platform:$("queuePlatform").value,date:$("queueDate").value||"",title,notes:""});
+ writeLocal("ultron-social-queue",items);$("queueTitle").value="";renderSocialQueue();
+};
+$("addMoneyEntry").onclick=()=>{
+ const amount=Number($("moneyAmount").value);if(!Number.isFinite(amount)||amount<=0){$("moneySummary").textContent="Enter an amount greater than zero.";return}
+ const entries=readLocal("ultron-money-ledger",[]);
+ entries.push({platform:$("moneyPlatform").value,type:$("moneyType").value,amount,note:$("moneyNote").value.trim(),createdAt:new Date().toISOString()});
+ writeLocal("ultron-money-ledger",entries);$("moneyAmount").value="";$("moneyNote").value="";renderMoney();
+};
+renderSocialQueue();renderMoney();
+
 </script>
 </body></html>
