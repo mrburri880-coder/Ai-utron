@@ -26,7 +26,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <button class="nav" data-view="social"><span>▣</span> Social Manager</button>
 <button class="nav" data-view="automation"><span>⟳</span> Automation</button>
 <button class="nav" data-view="settings"><span>⚙</span> Settings</button>
-<div class="side-note">ULTRON CORE<br><span class="good">●</span> Interface online<br><span id="modelLabel">Gemini connection not checked</span></div>
+<div class="side-note">ULTRON CORE<br><span class="good">●</span> Interface online<br><span id="modelLabel">Checking secure AI connection…</span></div>
 </aside>
 <main class="main">
 <section class="view active" id="assistant">
@@ -67,7 +67,23 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 const $=id=>document.getElementById(id);
 const prefs=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");
 $("language").value=prefs.language||"auto";$("webSearch").checked=prefs.webSearch!==false;$("speakReplies").checked=prefs.speakReplies===true;
-$("modelLabel").textContent="Gemini key configured on server • model check on request";
+async function checkSystemStatus(){
+ try{
+  const res=await fetch("/api/status",{headers:{Accept:"application/json"},cache:"no-store"});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||"Status unavailable");
+  const parts=[];
+  parts.push(data.geminiConfigured?"Gemini key detected":"Gemini key missing");
+  parts.push(data.workersAIConfigured?"Image AI connected":"Image AI not connected");
+  $("modelLabel").textContent=parts.join(" • ");
+  $("status").textContent=data.geminiConfigured?"SYSTEM READY":"AI SETUP NEEDED";
+  $("status").style.color=data.geminiConfigured?"var(--green)":"#f3c978";
+ }catch(e){
+  $("modelLabel").textContent="Could not check server configuration";
+  $("status").textContent="STATUS UNKNOWN";
+ }
+}
+checkSystemStatus();
 function view(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));
 $("saveSettings").onclick=()=>{localStorage.setItem("ultron-preferences",JSON.stringify({language:$("language").value,webSearch:$("webSearch").checked,speakReplies:$("speakReplies").checked}));$("saveMsg").textContent="Preferences saved on this device.";setTimeout(()=>$("saveMsg").textContent="",2200)};
