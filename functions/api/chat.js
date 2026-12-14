@@ -17,8 +17,19 @@ export async function onRequestPost({ request, env }) {
     };
     if (body.search !== false) payload.tools = [{ google_search: {} }];
     const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
-    const upstream = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(payload) });
-    const data = await upstream.json();
+    const requestOptions = { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(payload) };
+    let upstream = await fetch(url, requestOptions);
+    let data = await upstream.json();
+
+    // If free-tier Google Search grounding is unavailable or its quota is exhausted,
+    // retry the same prompt without grounding so ordinary chat still works.
+    let searchFallback = false;
+    if (!upstream.ok && payload.tools && (upstream.status === 429 || upstream.status === 400 || upstream.status === 403)) {
+      delete payload.tools;
+      upstream = await fetch(url, { ...requestOptions, body: JSON.stringify(payload) });
+      data = await upstream.json();
+      searchFallback = upstream.ok;
+    }
     if (!upstream.ok) {
       const detail = data?.error?.message || "Gemini request failed.";
       return new Response(JSON.stringify({ error: detail }), { status: upstream.status, headers });
@@ -26,7 +37,7 @@ export async function onRequestPost({ request, env }) {
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const reply = parts.map(p => p.text || "").filter(Boolean).join("\n").trim();
     if (!reply) return new Response(JSON.stringify({ error: "Gemini returned no text. Try again or disable web search." }), { status: 502, headers });
-    return new Response(JSON.stringify({ reply }), { status: 200, headers });
+    return new Response(JSON.stringify({ reply, searchFallback, notice: searchFallback ? "Live web search was unavailable on the free quota, so this answer was generated without live search." : "" }), { status: 200, headers });
   } catch (error) {
     return new Response(JSON.stringify({ error: error?.message || "Unexpected server error." }), { status: 500, headers });
   }
