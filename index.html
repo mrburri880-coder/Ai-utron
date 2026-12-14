@@ -65,7 +65,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const prefs=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");
+localStorage.removeItem("ultron-settings"); const prefs=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");
 $("language").value=prefs.language||"auto";$("webSearch").checked=prefs.webSearch!==false;
 $("modelLabel").textContent="Gemini secure server: awaiting Cloudflare setup";
 function view(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
