@@ -26,6 +26,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <button class="nav" data-view="toolbox"><span>⌘</span> Tool Library</button>
 <button class="nav" data-view="social"><span>▣</span> Social Manager</button>
 <button class="nav" data-view="trendagent"><span>🔥</span> Trend Agent</button>
+<button class="nav" data-view="agents"><span>🤖</span> 10 Agents</button>
 <button class="nav" data-view="automation"><span>⟳</span> Automation</button>
 <button class="nav" data-view="settings"><span>⚙</span> Settings</button>
 <div class="side-note">ULTRON CORE<br><span class="good">●</span> Interface online<br><span id="modelLabel">Checking secure AI connection…</span></div>
@@ -68,6 +69,22 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="tile"><div class="ico">🔗</div><h4>URL & Base64 converter</h4><p>Encode or decode text without uploading it.</p><div class="field"><textarea id="convertInput" rows="3" placeholder="Enter text or URL"></textarea></div><div class="quick"><button class="action" id="urlEncode">URL encode</button><button class="action" id="urlDecode">URL decode</button><button class="action" id="base64Encode">Base64 encode</button><button class="action" id="base64Decode">Base64 decode</button></div><div class="field"><textarea id="convertOutput" rows="3" readonly placeholder="Result"></textarea></div><button class="action" id="copyConvert">Copy result</button></div>
 <div class="tile"><div class="ico">🎨</div><h4>Color picker & converter</h4><p>Pick a color and get its HEX and RGB values.</p><div class="field"><input id="colorPick" type="color" value="#54e7ff" style="height:48px;padding:4px"></div><div id="colorValues" class="muted" style="font-size:12px">HEX #54E7FF · RGB 84, 231, 255</div><button class="action" id="copyColor">Copy HEX</button></div>
 </div></div></section>
+<section class="view" id="agents">
+<div class="view-head"><div><div class="eyebrow">ULTRON MULTI-AGENT WORKSPACE</div><h3>10 Agent Team</h3></div><button class="action" id="refreshAgents">Refresh status</button></div>
+<div class="notice">These are 10 dedicated workstreams managed by ULTRON, not 10 independent background AI accounts. Status below is checked from the live website environment. External account permissions and paid services remain separate.</div>
+<div class="tiles" id="agentTeamGrid">
+<div class="tile"><div class="eyebrow">AGENT 01</div><h4>AI Brain</h4><p>Chat, model routing, response quality</p><div id="agentStatus01" class="tag">Checking…</div><p id="agentDetail01" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 02</div><h4>Web Research</h4><p>Current information and source checks</p><div id="agentStatus02" class="tag">Checking…</div><p id="agentDetail02" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 03</div><h4>Trend Agent</h4><p>Islamic & motivational Shorts ideas</p><div id="agentStatus03" class="tag">Checking…</div><p id="agentDetail03" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 04</div><h4>YouTube Manager</h4><p>Publishing, comments and channel analytics</p><div id="agentStatus04" class="tag">Checking…</div><p id="agentDetail04" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 05</div><h4>Instagram Manager</h4><p>Reels, posts and insights</p><div id="agentStatus05" class="tag">Checking…</div><p id="agentDetail05" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 06</div><h4>TikTok Manager</h4><p>Videos, publishing and insights</p><div id="agentStatus06" class="tag">Checking…</div><p id="agentDetail06" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 07</div><h4>Video Studio</h4><p>Video creation, editing and rendering</p><div id="agentStatus07" class="tag">Checking…</div><p id="agentDetail07" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 08</div><h4>Image & Voice</h4><p>Image generation, voice and narration</p><div id="agentStatus08" class="tag">Checking…</div><p id="agentDetail08" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 09</div><h4>Automation</h4><p>Schedules, queues and recurring tasks</p><div id="agentStatus09" class="tag">Checking…</div><p id="agentDetail09" style="margin-top:8px">Waiting for live status check.</p></div>
+<div class="tile"><div class="eyebrow">AGENT 10</div><h4>Security & QA</h4><p>Permissions, secrets and deployment tests</p><div id="agentStatus10" class="tag">Checking…</div><p id="agentDetail10" style="margin-top:8px">Waiting for live status check.</p></div>
+</div><p id="agentCheckedAt" class="muted" style="font-size:11px;margin-top:12px">Live status has not been checked yet.</p>
+</section>
 <section class="view" id="trendagent">
 <div class="view-head"><div><div class="eyebrow">YOUTUBE SHORTS GROWTH SKILL</div><h3>Trend Agent</h3></div><span class="tag">Islamic + Motivation</span></div>
 <div class="notice">Trend source status: vidIQ is not connected to this ULTRON website. Until an official vidIQ connection is configured, this agent can use recent public headlines as topic signals, but it will not label them as vidIQ trends or YouTube search-volume data.</div>
@@ -156,7 +173,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="settings-card"><h4 style="margin:0 0 5px">Privacy & safety</h4><p class="muted" style="font-size:12px">Do not store passwords, one-time codes, or sensitive documents here. Never put API keys in public GitHub files. Review AI output before using it externally.</p></div>
 </section>
 </main></div>
-<nav class="mobile-nav"><button class="active" data-view="assistant"><b>◉</b>Chat</button><button data-view="studio"><b>✦</b>Create</button><button data-view="toolbox"><b>⌘</b>Tools</button><button data-view="social"><b>▣</b>Social</button><button data-view="trendagent"><b>🔥</b>Trend</button><button data-view="automation"><b>⟳</b>Auto</button><button data-view="settings"><b>⚙</b>Settings</button></nav>
+<nav class="mobile-nav"><button class="active" data-view="assistant"><b>◉</b>Chat</button><button data-view="studio"><b>✦</b>Create</button><button data-view="toolbox"><b>⌘</b>Tools</button><button data-view="social"><b>▣</b>Social</button><button data-view="trendagent"><b>🔥</b>Trend</button><button data-view="agents"><b>🤖</b>Agents</button><button data-view="automation"><b>⟳</b>Auto</button><button data-view="settings"><b>⚙</b>Settings</button></nav>
 <div class="footer">ULTRON AI • PERSONAL COMMAND CENTER • BUILD 1.0</div>
 </div>
 <script>
@@ -196,6 +213,23 @@ async function refreshToolStatus(){
 $("refreshTools").onclick=refreshToolStatus;
 document.querySelectorAll("[data-tool-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.toolView)));
 refreshToolStatus();
+async function loadAgentTeam(){
+ const btn=$("refreshAgents");if(btn){btn.disabled=true;btn.textContent="Checking…"}
+ try{
+  const res=await fetch("/api/agents",{headers:{Accept:"application/json"},cache:"no-store"});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"Agent status unavailable");
+  const labels={active:"Active",partial:"Partially ready",fallback:"Fallback only",waiting:"Waiting for access",blocked:"Not configured"};
+  const colors={active:"var(--green)",partial:"#f3c978",fallback:"#f3c978",waiting:"#9bb7dc",blocked:"var(--danger)"};
+  (data.agents||[]).forEach(a=>{
+   const id=String(a.id).padStart(2,"0"),status=$("agentStatus"+id),detail=$("agentDetail"+id);
+   if(status){status.textContent=labels[a.status]||a.status;status.style.color=colors[a.status]||"var(--muted)"}
+   if(detail)detail.textContent=a.detail||"No detail available.";
+  });
+  $("agentCheckedAt").textContent="Last checked: "+new Date(data.checkedAt||Date.now()).toLocaleString();
+ }catch(e){$("agentCheckedAt").textContent="Could not check live status: "+e.message}
+ finally{if(btn){btn.disabled=false;btn.textContent="Refresh status"}}
+}
+$("refreshAgents").onclick=loadAgentTeam;loadAgentTeam();
 function view(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));
 $("saveSettings").onclick=()=>{localStorage.setItem("ultron-preferences",JSON.stringify({language:$("language").value,webSearch:$("webSearch").checked,speakReplies:$("speakReplies").checked}));$("saveMsg").textContent="Preferences saved on this device.";setTimeout(()=>$("saveMsg").textContent="",2200)};
