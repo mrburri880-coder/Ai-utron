@@ -401,6 +401,12 @@ if(!$("taDownloadPack")){const b=document.createElement("button");b.id="taDownlo
 if(!$("taUseIdea")){const b=document.createElement("button");b.id="taUseIdea";b.className="action";b.textContent="Use selected idea to create script";b.style.marginTop="8px";$("taChosen")?.parentElement?.append(b);b.onclick=()=>$("taScript").click();}
 const taPersistOutput=()=>{taSaved.research=$("taResearchOut").textContent;taSaved.ideas=$("taIdeasOut").textContent;taSaved.chosen=$("taChosen").value;taSaved.script=$("taScriptOut").textContent;taSaved.analysis=$("taAnalysisOut").textContent;taPersist()};
 ["taResearch","taIdeas","taScript","taAnalyze"].forEach(id=>$(id)?.addEventListener("click",()=>setTimeout(taPersistOutput,1000)));
+["taResearchOut","taIdeasOut","taScriptOut","taAnalysisOut"].forEach(id=>{
+ const target=$(id);
+ if(target && window.MutationObserver){
+  new MutationObserver(()=>{taSaved.research=$("taResearchOut").textContent;taSaved.ideas=$("taIdeasOut").textContent;taSaved.chosen=$("taChosen").value;taSaved.script=$("taScriptOut").textContent;taSaved.analysis=$("taAnalysisOut").textContent;taPersist()}).observe(target,{childList:true,subtree:true,characterData:true});
+ }
+});
 
 renderSocialQueue();renderMoney();
 
