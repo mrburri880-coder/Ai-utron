@@ -4,7 +4,7 @@ export async function onRequestPost({ request, env }) {
     const body = await request.json();
     const message = String(body.message || "").trim().slice(0, 8000);
     if (!message) return new Response(JSON.stringify({ error: "Please enter a message." }), { status: 400, headers });
-    const language = body.language === "Urdu" ? "Urdu" : body.language === "English" ? "English" : "match the user's language";
+    const language = body.language === "Roman Urdu" ? "Roman Urdu written in Latin letters" : body.language === "Urdu" ? "Urdu" : body.language === "English" ? "English" : "match the user's language";
     const payload = {
       system_instruction: { parts: [{ text: "You are ULTRON, a helpful and careful personal AI assistant. Reply in " + language + ". Be clear, practical, and concise. Do not claim you have posted to social media, changed accounts, created media files, or performed actions unless a connected tool actually did it. When asked for current facts, use Google Search grounding if enabled and cite source URLs in the response. Never ask users to reveal passwords, OTPs, or private API keys." }] },
       contents: [
