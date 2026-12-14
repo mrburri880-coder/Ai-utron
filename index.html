@@ -150,17 +150,31 @@ async function searchTrends(){
 }
 $("searchTrends").onclick=searchTrends;
 $("trendQuery").addEventListener("keydown",e=>{if(e.key==="Enter")searchTrends()});
-function makeCalendar(){
+async function makeCalendar(){
  const niche=($("calendarNiche").value.trim()||"your topic").replace(/[<>]/g,"");
  const platforms=$("calendarPlatforms").value.split(", ");
+ const btn=$("makeCalendar"),out=$("calendarOutput");
+ btn.disabled=true;btn.textContent="Creating AI plan…";out.textContent="Asking ULTRON to build 30 tailored ideas…";
  const formats=["Quick tip","Beginner guide","Myth vs fact","Common mistake","Step-by-step tutorial","Tool or resource review","Behind the scenes","FAQ answer","Before and after","Case study","Top 3 list","Personal lesson","Trend explained","Do this, not that","Weekly recap"];
  const hooks=["Stop making this mistake","A simple guide to","3 things to know about","The truth about","Try this today","Most people overlook this","Here is how to","Beginner-friendly breakdown"];
- currentCalendar=Array.from({length:30},(_,i)=>({day:i+1,platform:platforms[i%platforms.length],format:formats[i%formats.length],topic:niche+" — "+formats[i%formats.length],hook:hooks[i%hooks.length]+" "+niche,cta:["Save this for later","Follow for more practical tips","Comment with your question","Share this with a friend"][i%4]}));
- const out=$("calendarOutput");out.textContent="";
- const intro=document.createElement("p");intro.textContent="Created 30 ideas. Review and adapt each one before publishing.";out.append(intro);
+ const fallback=()=>Array.from({length:30},(_,i)=>({day:i+1,platform:platforms[i%platforms.length],format:formats[i%formats.length],topic:niche+" — "+formats[i%formats.length],hook:hooks[i%hooks.length]+" "+niche,cta:["Save this for later","Follow for more practical tips","Comment with your question","Share this with a friend"][i%4]}));
+ try{
+  const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Create a practical 30-day social content calendar for this niche: "+niche+". Platforms allowed: "+platforms.join(", ")+". Return ONLY valid JSON array of exactly 30 objects. Each object must have keys day (1-30 integer), platform (one allowed platform), format, topic, hook, cta. Make every idea distinct, useful, specific, and realistic. No markdown fences or extra text.",language:"English",search:false})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||"AI planner unavailable");
+  let raw=String(data.reply||"").trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/,"");
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed)||parsed.length!==30)throw new Error("AI returned an incomplete calendar");
+  currentCalendar=parsed.map((x,i)=>({day:i+1,platform:platforms.includes(x.platform)?x.platform:platforms[i%platforms.length],format:String(x.format||"Post idea"),topic:String(x.topic||niche),hook:String(x.hook||""),cta:String(x.cta||"Follow for more")}));
+  out.textContent="";
+  const note=document.createElement("p");note.textContent="AI created 30 tailored ideas. Review and adapt before publishing.";out.append(note);
+ }catch(e){
+  currentCalendar=fallback();
+  out.textContent="";
+  const note=document.createElement("p");note.textContent="AI planner unavailable ("+e.message+"). A ready-made 30-day starter plan was created instead.";out.append(note);
+ }
  const list=document.createElement("ol");list.style.paddingLeft="22px";
- currentCalendar.forEach(item=>{const li=document.createElement("li");li.style.margin="6px 0";li.textContent="Day "+item.day+" · "+item.platform+" · "+item.format+" — "+item.topic+" | Hook: "+item.hook;list.append(li)});
- out.append(list);$("downloadCalendar").disabled=false;
+ currentCalendar.forEach(item=>{const li=document.createElement("li");li.style.margin="6px 0";li.textContent="Day "+item.day+" · "+item.platform+" · "+item.format+" — "+item.topic+" | Hook: "+item.hook+" | CTA: "+item.cta;list.append(li)});
+ out.append(list);$("downloadCalendar").disabled=false;btn.disabled=false;btn.textContent="Create calendar";
 }
 $("makeCalendar").onclick=makeCalendar;
 $("downloadCalendar").onclick=()=>{
