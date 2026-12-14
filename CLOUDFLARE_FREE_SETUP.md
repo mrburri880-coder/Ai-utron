@@ -11,7 +11,7 @@ The repository now contains a premium 3D-style interface and a secure Gemini cha
 1. Open https://dash.cloudflare.com/ and create/sign in to a free account.
 2. Open **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
 3. Connect GitHub and select **mrburri880-coder/Ai-utron**.
-4. Set production branch to **main**. This is plain HTML with a Pages Functions folder: leave the build command empty and set build output directory to `/` (root). If the dashboard rejects `/`, use `.`.
+4. Set production branch to **main**. This is plain HTML with a Pages Functions folder: leave the build command empty and set build output directory to `.` (repository root).
 5. Start deployment and wait until the deployment succeeds.
 6. Open the Pages project → **Settings** → **Variables and Secrets** (or **Functions > Environment variables**, depending on dashboard layout).
 7. Add a secret named **GEMINI_API_KEY** and paste the key created in Google AI Studio. Save, then trigger a new deployment so the function receives the secret.
