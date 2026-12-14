@@ -55,7 +55,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="settings-card"><h4 style="margin:0 0 5px">Gemini AI connection</h4><p class="muted" style="font-size:12px">Secure server connection. Your Gemini key will be stored as a Cloudflare secret, never in this public website or browser.</p>
 <div class="field"><label for="language">Reply language</label><select id="language"><option value="auto">Match my message</option><option value="English">English</option><option value="Urdu">Urdu</option></select></div>
 <label style="font-size:12px;display:flex;gap:9px;align-items:center;margin:12px 0"><input type="checkbox" id="webSearch" checked> Enable Google Search grounding (where supported)</label>
-<button class="send" id="saveSettings">Save preferences</button> <span id="saveMsg" class="muted" style="font-size:11px"></span><p class="muted" style="font-size:11px;margin-top:12px">Default model: Gemini 2.5 Flash. Free-tier availability and quotas depend on your Google AI Studio account and region.</p></div>
+<button class="send" id="saveSettings">Save preferences</button> <span id="saveMsg" class="muted" style="font-size:11px"></span><p class="muted" style="font-size:11px;margin-top:12px">Default model: Gemini 3.5 Flash Lite. Free-tier availability and quotas depend on your Google AI Studio account and region.</p></div>
 <div class="settings-card"><h4 style="margin:0 0 5px">Voice</h4><p class="muted" style="font-size:12px">Uses voice input and speech available in your browser. Voice availability varies by device and language.</p><label style="font-size:12px"><input type="checkbox" id="speakReplies"> Speak AI replies aloud</label></div>
 <div class="settings-card"><h4 style="margin:0 0 5px">Privacy & safety</h4><p class="muted" style="font-size:12px">Do not store passwords, one-time codes, or sensitive documents here. Never put API keys in public GitHub files. Review AI output before using it externally.</p></div>
 </section>
@@ -65,7 +65,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 </div>
 <script>
 const $=id=>document.getElementById(id);
-localStorage.removeItem("ultron-settings"); const prefs=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");
+const prefs=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");
 $("language").value=prefs.language||"auto";$("webSearch").checked=prefs.webSearch!==false;
 $("modelLabel").textContent="Gemini secure server: awaiting Cloudflare setup";
 function view(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name))}
