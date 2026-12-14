@@ -372,7 +372,7 @@ $("addMoneyEntry").onclick=()=>{
 // Trend Agent skill: uses public headline endpoint as a clearly-labelled fallback until vidIQ is connected.
 let trendAgentHeadlines=[];
 async function taAsk(prompt){
- const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,language:"auto",search:false})});
+ const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt,language:"Roman Urdu",search:false})});
  const data=await res.json();if(!res.ok)throw new Error(data.error||"AI request failed");return String(data.reply||"").trim();
 }
 $("taResearch").onclick=async()=>{
