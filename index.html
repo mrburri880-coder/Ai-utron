@@ -33,7 +33,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <main class="main">
 <section class="view active" id="assistant">
 <div class="view-head"><div><div class="eyebrow">YOUR PERSONAL AI</div><h3>Conversation</h3></div><button class="action" id="clearChat">Clear</button></div>
-<div class="chatlog" id="chatlog"><div class="bubble bot"><div class="who">ULTRON</div>Systems online. I can help you research, plan, write, and create. Add your Gemini API key in Settings to activate the AI brain.</div></div>
+<div class="chatlog" id="chatlog"><div class="bubble bot"><div class="who">ULTRON</div>Systems online. ULTRON uses Gemini when configured, with Cloudflare AI as a fallback where available.</div></div>
 <div class="composer"><button class="iconbtn" id="micBtn" title="Voice input">🎙</button><textarea id="prompt" rows="1" placeholder="Message ULTRON..."></textarea><button class="send" id="sendBtn">Send</button></div>
 <div class="quick"><button class="chip" data-prompt="Research the latest AI news and summarize reliable sources.">Research news</button><button class="chip" data-prompt="Give me 10 original YouTube video ideas for a technology channel.">Video ideas</button><button class="chip" data-prompt="Create a 7-day content calendar for my channel.">Content plan</button></div>
 </section>
@@ -47,7 +47,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="view-head"><div><div class="eyebrow">AVAILABLE CAPABILITIES</div><h3>Tool Library</h3></div><button class="action" id="refreshTools">Refresh status</button></div>
 <p class="muted" style="font-size:12px;line-height:1.6">Tools available inside this ULTRON website are shown separately from external account connections. A ChatGPT connector authorization does not automatically transfer into this website.</p>
 <div class="tiles">
-<div class="tile"><div class="ico">🧠</div><h4>AI Assistant</h4><p>Gemini-powered chat, writing, planning and analysis.</p><span class="tag" id="toolChatState">Checking…</span><button class="action" data-tool-view="assistant">Open assistant</button></div>
+<div class="tile"><div class="ico">🧠</div><h4>AI Assistant</h4><p>AI chat, writing, planning and analysis with Gemini and Cloudflare fallback.</p><span class="tag" id="toolChatState">Checking…</span><button class="action" data-tool-view="assistant">Open assistant</button></div>
 <div class="tile"><div class="ico">🌐</div><h4>Topic web headlines</h4><p>Search recent Google News RSS headlines by keyword.</p><span class="tag">Available</span><button class="action" data-tool-view="studio">Open trend search</button></div>
 <div class="tile"><div class="ico">🎨</div><h4>AI image generation</h4><p>Generate images with the Cloudflare Workers AI binding.</p><span class="tag" id="toolImageState">Checking…</span><button class="action" data-tool-view="studio">Open image studio</button></div>
 <div class="tile"><div class="ico">🗓️</div><h4>30-day content planner</h4><p>Build and export a CSV content calendar for supported platforms.</p><span class="tag">Available</span><button class="action" data-tool-view="social">Open planner</button></div>
@@ -148,10 +148,10 @@ body{background:radial-gradient(ellipse at 50% -15%,#174d70 0%,#101a35 32%,#0609
 <div class="tile"><div class="ico">🗓️</div><h4>Content calendar</h4><p>Plan topics and publishing dates.</p><button class="action studioPrompt" data-prompt="Create a weekly content production and publishing workflow with approval checkpoints.">Plan schedule</button></div>
 </div></section>
 <section class="view" id="settings"><div class="view-head"><div><div class="eyebrow">CONFIGURATION</div><h3>System Settings</h3></div></div>
-<div class="settings-card"><h4 style="margin:0 0 5px">Gemini AI connection</h4><p class="muted" style="font-size:12px">Secure server connection. Your Gemini key will be stored as a Cloudflare secret, never in this public website or browser.</p>
+<div class="settings-card"><h4 style="margin:0 0 5px">AI provider connection</h4><p class="muted" style="font-size:12px">Gemini is optional. When no Gemini key is configured or its quota is unavailable, ULTRON attempts the Cloudflare Workers AI fallback. Your keys remain server-side.</p>
 <div class="field"><label for="language">Reply language</label><select id="language"><option value="auto">Match my message</option><option value="English">English</option><option value="Urdu">Urdu</option></select></div>
 <label style="font-size:12px;display:flex;gap:9px;align-items:center;margin:12px 0"><input type="checkbox" id="webSearch" checked> Enable Google Search grounding (where supported)</label>
-<button class="send" id="saveSettings">Save preferences</button> <span id="saveMsg" class="muted" style="font-size:11px"></span><p class="muted" style="font-size:11px;margin-top:12px">ULTRON tries Gemini 3.5 Flash-Lite first, then Gemini 3.1 Flash-Lite. Search grounding can still be unavailable if its free quota is exhausted. Provider limits still apply.</p></div>
+<button class="send" id="saveSettings">Save preferences</button> <span id="saveMsg" class="muted" style="font-size:11px"></span><p class="muted" style="font-size:11px;margin-top:12px">Gemini is preferred when configured. Cloudflare AI is the fallback; Google Search grounding is not available through that fallback. Free provider quotas and limits still apply.</p></div>
 <div class="settings-card"><h4 style="margin:0 0 5px">Voice</h4><p class="muted" style="font-size:12px">Uses voice input and speech available in your browser. Voice availability varies by device and language.</p><label style="font-size:12px"><input type="checkbox" id="speakReplies"> Speak AI replies aloud</label></div>
 <div class="settings-card"><h4 style="margin:0 0 5px">Privacy & safety</h4><p class="muted" style="font-size:12px">Do not store passwords, one-time codes, or sensitive documents here. Never put API keys in public GitHub files. Review AI output before using it externally.</p></div>
 </section>
@@ -169,11 +169,11 @@ async function checkSystemStatus(){
   const data=await res.json();
   if(!res.ok)throw new Error(data.error||"Status unavailable");
   const parts=[];
-  parts.push(data.geminiConfigured?"Gemini key detected":"Gemini key missing");
+  parts.push(data.geminiConfigured?"Gemini connected":data.workersAIConfigured?"Cloudflare AI fallback connected":"No AI provider connected");
   parts.push(data.workersAIConfigured?"Image AI connected":"Image AI not connected");
   $("modelLabel").textContent=parts.join(" • ");
-  $("status").textContent=data.geminiConfigured?"SYSTEM READY":"AI SETUP NEEDED";
-  $("status").style.color=data.geminiConfigured?"var(--green)":"#f3c978";
+  $("status").textContent=(data.geminiConfigured||data.workersAIConfigured)?"AI READY":"AI SETUP NEEDED";
+  $("status").style.color=(data.geminiConfigured||data.workersAIConfigured)?"var(--green)":"#f3c978";
  }catch(e){
   $("modelLabel").textContent="Could not check server configuration";
   $("status").textContent="STATUS UNKNOWN";
@@ -184,7 +184,7 @@ async function refreshToolStatus(){
  try{
   const res=await fetch("/api/status",{headers:{Accept:"application/json"},cache:"no-store"});
   const data=await res.json();if(!res.ok)throw new Error("Status unavailable");
-  $("toolChatState").textContent=data.geminiConfigured?"Server key detected":"Gemini key missing";
+  $("toolChatState").textContent=data.geminiConfigured?"Gemini connected":data.workersAIConfigured?"Cloudflare AI fallback available":"No AI provider connected";
   $("toolImageState").textContent=data.workersAIConfigured?"Workers AI binding detected":"Workers AI binding missing";
   $("toolStatusTime").textContent="Last checked: "+new Date(data.checkedAt).toLocaleString();
  }catch(e){
@@ -204,7 +204,7 @@ let chatHistory=[];try{const saved=JSON.parse(localStorage.getItem("ultron-chat-
 async function generateImage(){const prompt=$("imagePrompt").value.trim();if(!prompt){bubble("Please describe the image first.");return}const btn=$("generateImage");btn.disabled=true;$("status").textContent="RENDERING";try{const res=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Image generation failed");const card=document.createElement("div");card.className="bubble bot image-result";const label=document.createElement("div");label.className="who";label.textContent="ULTRON IMAGE STUDIO";const img=document.createElement("img");img.className="generated-image";img.alt="AI generated image";img.src=data.dataURI;const download=document.createElement("a");download.href=data.dataURI;download.download="ultron-generated-image.jpg";download.textContent="Download image";download.className="action";download.style.display="inline-block";download.style.marginTop="10px";download.style.textDecoration="none";const cap=document.createElement("div");cap.textContent=prompt;cap.style.cssText="font-size:12px;color:#a9bfd4;margin-top:8px";card.append(label,img,download,cap);$("chatlog").append(card);view("assistant");$("chatlog").scrollTop=$("chatlog").scrollHeight}catch(e){bubble("Image error: "+e.message+"\nMake sure the Workers AI binding named AI is enabled in Cloudflare Pages settings.")}finally{btn.disabled=false;$("status").textContent="SYSTEM READY"}}
 $("generateImage").onclick=generateImage;
 async function send(text){text=(text||$("prompt").value).trim();if(!text)return;const p=JSON.parse(localStorage.getItem("ultron-preferences")||"{}");$("prompt").value="";bubble(text,"user");$("sendBtn").disabled=true;$("status").textContent="THINKING";const wait=bubble("ULTRON is processing your request…");
-try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history:chatHistory.slice(-12),language:p.language||"auto",search:p.webSearch!==false})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Request failed");wait.remove();const answer=data.reply||"No response was returned.";bubble(answer);if(data.notice)bubble("SYSTEM NOTICE: "+data.notice);chatHistory.push({role:"user",text},{role:"model",text:answer});chatHistory=chatHistory.slice(-12);localStorage.setItem("ultron-chat-history",JSON.stringify(chatHistory));if("speechSynthesis"in window){const speak=$("speakReplies")?.checked;if(speak){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(answer);u.lang=/[\u0600-\u06FF]/.test(answer)?"ur-PK":"en-US";speechSynthesis.speak(u)}}}catch(e){wait.remove();bubble("Connection error: "+e.message+"\nIf this is a fresh install, deploy the repository on Cloudflare Pages and add the GEMINI_API_KEY secret.");}finally{$("sendBtn").disabled=false;$("status").textContent="SYSTEM READY"}}
+try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,history:chatHistory.slice(-12),language:p.language||"auto",search:p.webSearch!==false})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Request failed");wait.remove();const answer=data.reply||"No response was returned.";bubble(answer);if(data.notice)bubble("SYSTEM NOTICE: "+data.notice);chatHistory.push({role:"user",text},{role:"model",text:answer});chatHistory=chatHistory.slice(-12);localStorage.setItem("ultron-chat-history",JSON.stringify(chatHistory));if("speechSynthesis"in window){const speak=$("speakReplies")?.checked;if(speak){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(answer);u.lang=/[\u0600-\u06FF]/.test(answer)?"ur-PK":"en-US";speechSynthesis.speak(u)}}}catch(e){wait.remove();bubble("Connection error: "+e.message+"\nCheck the AI provider connection and Cloudflare Workers AI allowance.");}finally{$("sendBtn").disabled=false;$("status").textContent="SYSTEM READY"}}
 $("sendBtn").onclick=()=>send();$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
 document.querySelectorAll("[data-prompt],.studioPrompt").forEach(b=>b.addEventListener("click",()=>{view("assistant");send(b.dataset.prompt)}));
 $("clearChat").onclick=()=>{$("chatlog").innerHTML="";chatHistory=[];localStorage.removeItem("ultron-chat-history");bubble("Conversation cleared. What would you like to do next?")};
@@ -313,7 +313,7 @@ $("runSocialAgent").onclick=async()=>{
   const data=await res.json();if(!res.ok)throw new Error(data.error||"AI request failed");
   latestAgentPack=String(data.reply||"").trim();if(!latestAgentPack)throw new Error("No content returned");
   $("agentOutput").textContent=latestAgentPack;$("saveAgentPack").disabled=false;
- }catch(e){$("agentOutput").textContent="Agent could not run: "+e.message+". Check the Gemini connection and free quota in Settings.";$("saveAgentPack").disabled=true}
+ }catch(e){$("agentOutput").textContent="Agent could not run: "+e.message+". Check whether Cloudflare Workers AI is enabled and within its free allowance.";$("saveAgentPack").disabled=true}
  finally{btn.disabled=false;btn.textContent="Run AI content agent"}
 };
 $("saveAgentPack").onclick=()=>{
