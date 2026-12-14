@@ -4,7 +4,7 @@ The repository now contains a premium 3D-style interface and a secure Gemini cha
 
 ## Free services selected
 - **Cloudflare Pages + Pages Functions:** hosts the website and runs the small API endpoint. Cloudflare's Workers Free plan currently includes 100,000 requests per day; static asset requests are free and unlimited. Limits can change.
-- **Google Gemini API:** the chat uses Gemini 2.5 Flash. Google AI Studio offers a free tier for eligible models and usage, with rate limits and regional/model availability restrictions. Google Search grounding has its own availability and quota; it is not unlimited.
+- **Google Gemini API:** the chat uses Gemini 3.5 Flash Lite. Google AI Studio offers a free tier for eligible models and usage, with rate limits and regional/model availability restrictions. Google Search grounding has its own availability and quota; it is not unlimited.
 - **Cloudflare Workers AI:** FLUX.1 schnell image generation, with 10,000 free Neurons per day on the Workers Free plan. When the daily allowance is exhausted, image requests stop until reset; model limits can change.
 - **Browser voice:** microphone input and speech output use browser/device capabilities where supported.
 
