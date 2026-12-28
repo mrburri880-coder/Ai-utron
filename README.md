@@ -9,6 +9,7 @@ ULTRON is a mobile-first personal AI workspace with a futuristic interface, a Ge
 - `ULTRON_AI_SKILL.md`: master behavior, safety, and autonomy instructions.
 - `CLOUDFLARE_FREE_SETUP.md`: current Cloudflare Pages setup instructions.
 - `ULTRON_DEPLOYMENT_GUIDE.md`: deployment overview.
+- Six creator skill guides in `skills/11_...` through `skills/16_...`: HyperFrames, Huashu Art Motion, GSAP, Three.js, Earshot, and Remotion.
 
 ## Deploy
 Use **Cloudflare Pages** as the primary deployment path. Follow [CLOUDFLARE_FREE_SETUP.md](./CLOUDFLARE_FREE_SETUP.md) exactly. The project is plain HTML with a root-level `functions/` directory, so no build command is required and the Pages build output directory is `.`.
